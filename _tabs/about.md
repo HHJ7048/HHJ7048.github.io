@@ -8,6 +8,53 @@ order: 4
 {: .prompt-tip }
 
 
+## 기술 스택
+
+<style>
+  .stack-group { margin: 0.6rem 0 1.2rem; }
+  .stack-group .stack-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    opacity: 0.6;
+    margin-bottom: 0.45rem;
+  }
+  .stack-badges { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .stack-badge {
+    --c: #6c757d;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+    background: color-mix(in srgb, var(--c) 12%, transparent);
+  }
+  .stack-badge i, .stack-badge .emoji { color: var(--c); }
+</style>
+
+<div class="stack-group">
+  <div class="stack-label">Language &amp; Tools</div>
+  <div class="stack-badges">
+    <span class="stack-badge" style="--c:#5c6bc0"><i class="fas fa-c"></i>C</span>
+    <span class="stack-badge" style="--c:#3776ab"><i class="fab fa-python"></i>Python</span>
+    <span class="stack-badge" style="--c:#ee4c2c"><i class="fas fa-fire"></i>PyTorch</span>
+    <span class="stack-badge" style="--c:#f5a623"><span class="emoji">🤗</span>Hugging Face</span>
+    <span class="stack-badge" style="--c:#d9a400"><i class="fab fa-linux"></i>Linux</span>
+  </div>
+</div>
+
+<div class="stack-group">
+  <div class="stack-label">Fundamentals</div>
+  <div class="stack-badges">
+    <span class="stack-badge" style="--c:#8e44ad"><i class="fas fa-square-root-variable"></i>미적분</span>
+    <span class="stack-badge" style="--c:#16a085"><i class="fas fa-table-cells"></i>선형대수</span>
+    <span class="stack-badge" style="--c:#2e86de"><i class="fas fa-chart-simple"></i>통계학</span>
+    <span class="stack-badge" style="--c:#27ae60"><i class="fas fa-network-wired"></i>네트워크</span>
+  </div>
+</div>
+
 ## 주요 포스팅
 + LLM 보안과 관련된 논문 리뷰
 + LLM 구조, 원리 개념
