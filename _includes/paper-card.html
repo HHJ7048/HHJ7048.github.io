@@ -1,0 +1,69 @@
+{%- comment -%}
+  논문 리뷰 글 상단에 논문 정보를 카드로 보여 준다.
+  사용법:
+  {% include paper-card.html
+     title="논문 전체 제목"
+     authors="저자들"
+     org="소속 (선택)"
+     venue="학회 연도 (선택, 예: NeurIPS 2024)"
+     arxiv="arXiv 번호 (선택, 예: 2405.13792)"
+     link="논문 주소 (선택, arxiv가 있으면 생략 가능)" %}
+{%- endcomment -%}
+{%- assign pc_link = include.link -%}
+{%- if pc_link == nil or pc_link == "" -%}
+  {%- if include.arxiv -%}{%- assign pc_link = "https://arxiv.org/abs/" | append: include.arxiv -%}{%- endif -%}
+{%- endif -%}
+<div class="paper-card">
+<div class="paper-card-title"><i class="far fa-file-lines fa-fw"></i> {{ include.title }}</div>
+{%- if include.authors %}<div class="paper-card-authors">{{ include.authors }}</div>{% endif -%}
+{%- if include.org %}<div class="paper-card-org">{{ include.org }}</div>{% endif %}
+<div class="paper-card-foot">
+<div class="paper-card-badges">
+{%- if include.venue %}<span class="paper-card-badge venue">{{ include.venue }}</span>{% endif -%}
+{%- if include.arxiv %}<span class="paper-card-badge">arXiv:{{ include.arxiv }}</span>{% endif -%}
+</div>
+{%- if pc_link %}<a class="paper-card-link" href="{{ pc_link }}" target="_blank" rel="noopener">논문 보기 <i class="fas fa-arrow-up-right-from-square fa-xs"></i></a>{% endif %}
+</div>
+</div>
+<style>
+.paper-card {
+  border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+  border-left: 4px solid #2a9d8f;
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  margin: 0 0 1.8rem;
+  background: color-mix(in srgb, #2a9d8f 6%, transparent);
+}
+.paper-card-title { font-weight: 700; font-size: 1.05rem; line-height: 1.45; }
+.paper-card-title i { color: #2a9d8f; }
+.paper-card-authors { margin-top: 0.4rem; font-size: 0.92rem; }
+.paper-card-org { font-size: 0.85rem; opacity: 0.65; }
+.paper-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+}
+.paper-card-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.paper-card-badge {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+}
+.paper-card-badge.venue { background: #2a9d8f; border-color: #2a9d8f; color: #fff; }
+.paper-card-link {
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.25rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid #2a9d8f;
+  color: #2a9d8f !important;
+  text-decoration: none !important;
+  border-bottom: 1px solid #2a9d8f !important;
+}
+.paper-card-link:hover { background: #2a9d8f; color: #fff !important; }
+</style>

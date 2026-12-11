@@ -4,6 +4,96 @@ icon: fas fa-info-circle
 order: 4
 ---
 
+<style>
+  .term {
+    background: #1e1e1e;
+    color: #d4d4d4;
+    border-radius: 10px;
+    margin: 0 0 1.5rem;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 0.92rem;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    overflow: hidden;
+  }
+  .term-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0.55rem 0.8rem;
+    background: #2d2d2d;
+  }
+  .term-bar span { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+  .term-bar .t-title { width: auto; height: auto; margin-left: 0.6rem; font-size: 0.8rem; color: #9a9a9a; }
+  .term-body { padding: 0.9rem 1.1rem 1.1rem; min-height: 9.5rem; white-space: pre-wrap; line-height: 1.7; }
+  .term-body .p { color: #6a9955; }
+  .term-body .c { color: #dcdcaa; }
+  .term-body .o { color: #9cdcfe; }
+  .term-cursor {
+    display: inline-block;
+    width: 0.55em;
+    height: 1.05em;
+    background: #d4d4d4;
+    vertical-align: text-bottom;
+    animation: term-blink 1s steps(1) infinite;
+  }
+  @keyframes term-blink { 50% { opacity: 0; } }
+</style>
+
+<div class="term">
+  <div class="term-bar">
+    <span style="background:#ff5f56"></span><span style="background:#ffbd2e"></span><span style="background:#27c93f"></span>
+    <span class="t-title">hhj7048@blog: ~</span>
+  </div>
+  <div class="term-body" id="term-body"></div>
+</div>
+
+<script>
+  (function () {
+    var body = document.getElementById('term-body');
+    if (!body) return;
+    var lines = [
+      { cmd: 'whoami', out: 'HHJ7048' },
+      { cmd: 'cat role.txt', out: 'Yeungnam Univ. · LLM Security Researcher' },
+      { cmd: 'cat interests.txt', out: 'prompt-injection  system-prompt-leakage  guard-model' }
+    ];
+    var PROMPT = '$ ';
+    function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+    function promptHtml(cmd) { return '<span class="p">' + PROMPT + '</span><span class="c">' + esc(cmd) + '</span>'; }
+    var cursor = '<span class="term-cursor"></span>';
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      body.innerHTML = lines.map(function (l) {
+        return promptHtml(l.cmd) + '\n<span class="o">' + esc(l.out) + '</span>';
+      }).join('\n') + '\n<span class="p">' + PROMPT + '</span>' + cursor;
+      return;
+    }
+    var done = '';
+    var i = 0;
+    function typeLine() {
+      if (i >= lines.length) {
+        body.innerHTML = done + '<span class="p">' + PROMPT + '</span>' + cursor;
+        return;
+      }
+      var l = lines[i];
+      var n = 0;
+      (function step() {
+        body.innerHTML = done + promptHtml(l.cmd.slice(0, n)) + cursor;
+        if (n < l.cmd.length) {
+          n++;
+          setTimeout(step, 55 + Math.random() * 60);
+        } else {
+          setTimeout(function () {
+            done += promptHtml(l.cmd) + '\n<span class="o">' + esc(l.out) + '</span>\n';
+            i++;
+            body.innerHTML = done + cursor;
+            setTimeout(typeLine, 450);
+          }, 300);
+        }
+      })();
+    }
+    setTimeout(typeLine, 400);
+  })();
+</script>
+
 > LLM과 LLM 보안에 대한 도메인 지식 함양을 목표
 {: .prompt-tip }
 
