@@ -24,7 +24,7 @@ order: 4
   }
   .term-bar span { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
   .term-bar .t-title { width: auto; height: auto; margin-left: 0.6rem; font-size: 0.8rem; color: #9a9a9a; }
-  .term-body { padding: 0.9rem 1.1rem 1.1rem; min-height: 9.5rem; white-space: pre-wrap; line-height: 1.7; }
+  .term-body { padding: 0.9rem 1.1rem 1.1rem; min-height: 19rem; white-space: pre-wrap; line-height: 1.7; }
   .term-body .p { color: #6a9955; }
   .term-body .c { color: #dcdcaa; }
   .term-body .o { color: #9cdcfe; }
@@ -54,7 +54,12 @@ order: 4
     var lines = [
       { cmd: 'whoami', out: 'HHJ7048' },
       { cmd: 'cat role.txt', out: 'Yeungnam Univ. · LLM Security Researcher' },
-      { cmd: 'cat interests.txt', out: 'prompt-injection  system-prompt-leakage  guard-model' }
+      { cmd: 'cat goal.txt', out: 'LLM과 LLM 보안에 대한 도메인 지식 함양을 목표' },
+      { cmd: 'cat interests.txt', out: 'prompt-injection  system-prompt-leakage  guard-model' },
+      { cmd: 'ls posts/', out: '- LLM 보안과 관련된 논문 리뷰
+- LLM 구조, 원리 개념
+- 보안 동아리 활동
+- 자격증 및 취업 준비' }
     ];
     var PROMPT = '$ ';
     function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
@@ -93,10 +98,6 @@ order: 4
     setTimeout(typeLine, 400);
   })();
 </script>
-
-> LLM과 LLM 보안에 대한 도메인 지식 함양을 목표
-{: .prompt-tip }
-
 
 ## 기술 스택
 
@@ -166,12 +167,6 @@ order: 4
     <span class="stack-badge" style="--c:#c0392b"><i class="fas fa-user-shield"></i>LLM 보안</span>
   </div>
 </div>
-
-## 주요 포스팅
-+ LLM 보안과 관련된 논문 리뷰
-+ LLM 구조, 원리 개념
-+ 보안 동아리 활동
-+ 자격증 및 취업 준비
 
 
 
