@@ -30,3 +30,6 @@ assets/js/dist
 *~
 .DS_Store
 Thumbs.db
+
+# 글 작성용 원본 자료 (공개 저장소에 올리지 않음)
+_temp/
