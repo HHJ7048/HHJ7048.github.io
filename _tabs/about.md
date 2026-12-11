@@ -41,17 +41,39 @@ order: 4
     <span class="stack-badge" style="--c:#3776ab"><i class="fab fa-python"></i>Python</span>
     <span class="stack-badge" style="--c:#ee4c2c"><i class="fas fa-fire"></i>PyTorch</span>
     <span class="stack-badge" style="--c:#f5a623"><span class="emoji">🤗</span>Hugging Face</span>
+    <span class="stack-badge" style="--c:#e76f00"><i class="fab fa-java"></i>Java</span>
     <span class="stack-badge" style="--c:#d9a400"><i class="fab fa-linux"></i>Linux</span>
   </div>
 </div>
 
 <div class="stack-group">
-  <div class="stack-label">Fundamentals</div>
+  <div class="stack-label">Math</div>
   <div class="stack-badges">
     <span class="stack-badge" style="--c:#8e44ad"><i class="fas fa-square-root-variable"></i>미적분</span>
     <span class="stack-badge" style="--c:#16a085"><i class="fas fa-table-cells"></i>선형대수</span>
+    <span class="stack-badge" style="--c:#0984e3"><i class="fas fa-diagram-project"></i>이산수학</span>
     <span class="stack-badge" style="--c:#2e86de"><i class="fas fa-chart-simple"></i>통계학</span>
-    <span class="stack-badge" style="--c:#27ae60"><i class="fas fa-network-wired"></i>네트워크</span>
+  </div>
+</div>
+
+<div class="stack-group">
+  <div class="stack-label">Computer Science</div>
+  <div class="stack-badges">
+    <span class="stack-badge" style="--c:#e84393"><i class="fas fa-layer-group"></i>자료구조</span>
+    <span class="stack-badge" style="--c:#636e72"><i class="fas fa-microchip"></i>논리회로</span>
+    <span class="stack-badge" style="--c:#0097e6"><i class="fas fa-memory"></i>컴퓨터구조</span>
+    <span class="stack-badge" style="--c:#27ae60"><i class="fas fa-network-wired"></i>컴퓨터네트워크</span>
+    <span class="stack-badge" style="--c:#a55eea"><i class="fas fa-brain"></i>인공지능</span>
+    <span class="stack-badge" style="--c:#e67e22"><i class="fab fa-osi"></i>오픈소스 SW</span>
+  </div>
+</div>
+
+<div class="stack-group">
+  <div class="stack-label">Security</div>
+  <div class="stack-badges">
+    <span class="stack-badge" style="--c:#2d98da"><i class="fas fa-shield-halved"></i>보안기초</span>
+    <span class="stack-badge" style="--c:#b7795b"><i class="fas fa-terminal"></i>시스템 프로그래밍 보안</span>
+    <span class="stack-badge" style="--c:#c0392b"><i class="fas fa-user-shield"></i>LLM 보안</span>
   </div>
 </div>
 
