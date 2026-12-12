@@ -2,7 +2,6 @@
 title: 2026 Block Chain Meetup Day
 date: 2026-09-12 21:00:00 +0900
 categories: [Security, 기타]
-tags: [블록체인]
 ---
 
 ![image](/assets/img/2026-09-12-blockchain-lecture/01.png)
