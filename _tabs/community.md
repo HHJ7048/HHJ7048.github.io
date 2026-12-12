@@ -1,5 +1,5 @@
 ---
-title: 방명록
+title: Community
 icon: fas fa-pen-to-square
 order: 3
 ---
@@ -37,7 +37,7 @@ order: 3
 <div class="gb-card">
   <i class="fas fa-pen-to-square"></i>
   <div>
-    <div class="gb-t">방명록</div>
+    <div class="gb-t">Community</div>
     <div class="gb-d">다녀간 흔적을 남겨 주세요. 인사, 질문, 글에 대한 의견 모두 좋습니다.</div>
   </div>
 </div>
@@ -46,4 +46,4 @@ order: 3
 
 {%- assign gc = site.comments.giscus -%}
 <div class="giscus"></div>
-<script src="https://giscus.app/client.js" data-repo="{{ gc.repo }}" data-repo-id="{{ gc.repo_id }}" data-category="{{ gc.category }}" data-category-id="{{ gc.category_id }}" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="top" data-theme="light" data-lang="ko" data-loading="lazy" crossorigin="anonymous" async></script>
+<script src="https://giscus.app/client.js" data-repo="{{ gc.repo }}" data-repo-id="{{ gc.repo_id }}" data-category="{{ gc.category }}" data-category-id="{{ gc.category_id }}" data-mapping="pathname" data-strict="0" data-reactions-enabled="0" data-emit-metadata="0" data-input-position="top" data-theme="{{ '/assets/css/giscus-theme.css' | absolute_url }}" data-lang="ko" data-loading="lazy" crossorigin="anonymous" async></script>

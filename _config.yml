@@ -119,7 +119,8 @@ actions:
 
 comments:
   # Global switch for the post-comment system. Keeping it empty means disabled.
-  provider: giscus
+  # 글 댓글은 끄고 Community 탭(_tabs/community.md)으로 모은다. 방명록은 아래 giscus 설정을 직접 읽으므로 지우지 않는다.
+  provider:
   # The provider options are as follows:
   disqus:
     shortname: # fill with the Disqus shortname. › https://help.disqus.com/en/articles/1717111-what-s-a-shortname
