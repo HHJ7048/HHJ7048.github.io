@@ -27,15 +27,16 @@
 </div>
 <style>
 .paper-card {
-  border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
-  border-left: 4px solid #2a9d8f;
-  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+  border-left: 4px solid #1b2a4a;
+  border-radius: 10px;
   padding: 1rem 1.2rem;
   margin: 0 0 1.8rem;
-  background: color-mix(in srgb, #2a9d8f 6%, transparent);
+  background: color-mix(in srgb, var(--link-color) 5%, transparent);
 }
+html[data-bs-theme='dark'] .paper-card { border-left-color: var(--link-color); }
 .paper-card-title { font-weight: 700; font-size: 1.05rem; line-height: 1.45; }
-.paper-card-title i { color: #2a9d8f; }
+.paper-card-title i { color: var(--link-color); }
 .paper-card-authors { margin-top: 0.4rem; font-size: 0.92rem; }
 .paper-card-org { font-size: 0.85rem; opacity: 0.65; }
 .paper-card-foot {
@@ -52,18 +53,19 @@
   font-weight: 600;
   padding: 0.15rem 0.6rem;
   border-radius: 999px;
-  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  color: var(--link-color);
+  background: color-mix(in srgb, var(--link-color) 10%, transparent);
 }
-.paper-card-badge.venue { background: #2a9d8f; border-color: #2a9d8f; color: #fff; }
+.paper-card-badge.venue { background: #1b2a4a; color: #fff; }
 .paper-card-link {
   font-size: 0.85rem;
   font-weight: 600;
   padding: 0.25rem 0.8rem;
-  border-radius: 6px;
-  border: 1px solid #2a9d8f;
-  color: #2a9d8f !important;
+  border-radius: 999px;
+  color: #fff !important;
+  background: #1b2a4a;
   text-decoration: none !important;
-  border-bottom: 1px solid #2a9d8f !important;
+  border: none !important;
 }
-.paper-card-link:hover { background: #2a9d8f; color: #fff !important; }
+.paper-card-link:hover { background: #1f5fbf; }
 </style>

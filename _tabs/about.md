@@ -183,7 +183,7 @@ order: 4
   </div>
 </div>
 
-## 기술 스택
+## 뱃지
 
 <style>
   .stack-group { margin: 0.6rem 0 1.2rem; }
@@ -252,7 +252,7 @@ order: 4
   </div>
 </div>
 
-## 블로그 활동 로그
+## 블로그 로그
 
 <div class="bl-stats">
   <div class="bl-stat"><div class="k">오늘 방문자</div><div class="v" id="vc-today">…</div></div>
