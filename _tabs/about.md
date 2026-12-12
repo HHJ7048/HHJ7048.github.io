@@ -15,10 +15,7 @@ order: 4
   .pf-cover {
     position: relative;
     height: 120px;
-    background:
-      linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px) 0 0 / 22px 22px,
-      linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px) 0 0 / 22px 22px,
-      linear-gradient(120deg, #1b2a4a 0%, #24407a 55%, #1f5fbf 100%);
+    background: #1b2a4a;
   }
   .pf-cover .pf-code {
     position: absolute;
@@ -31,6 +28,8 @@ order: 4
   }
   .pf-body { padding: 0 1.6rem 1.6rem; }
   .pf-avatar {
+    position: relative;
+    z-index: 1;
     width: 104px;
     height: 104px;
     margin-top: -52px;
@@ -54,7 +53,6 @@ order: 4
     opacity: 0.6;
   }
   .pf-intro { margin: 1rem 0 0; font-size: 1.02rem; line-height: 1.75; }
-  .pf-intro strong { color: var(--link-color); }
   .pf-foot {
     display: flex;
     flex-wrap: wrap;
@@ -85,29 +83,6 @@ order: 4
     border: none !important;
   }
   .pf-gh:hover { background: #1f5fbf; }
-  .bl-topics {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-    gap: 0.6rem;
-    margin: 0.8rem 0 1.4rem;
-  }
-  .bl-topic {
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    padding: 0.7rem 0.9rem;
-    border-radius: 12px;
-    border: 1px solid color-mix(in srgb, currentColor 10%, transparent);
-  }
-  .bl-topic i {
-    width: 2rem;
-    height: 2rem;
-    display: grid;
-    place-items: center;
-    border-radius: 9px;
-    color: var(--link-color);
-    background: color-mix(in srgb, var(--link-color) 12%, transparent);
-  }
   .bl-stats {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -198,7 +173,7 @@ order: 4
     <img class="pf-avatar" src="{{ site.avatar | relative_url }}" alt="HHJ7048 프로필 사진">
     <div class="pf-name">HHJ7048 <span>GitBlog</span></div>
     <div class="pf-role">LLM Security Researcher</div>
-    <p class="pf-intro"><strong>LLM 보안</strong>을 연구한다.<br>LLM을 더 안전하고 효율적으로 만들고, LLM을 이용해 보안 문제를 해결하는 방법을 연구한다.</p>
+    <p class="pf-intro">LLM을 더 안전하고 효율적으로 만들고, LLM을 이용해 보안 문제를 해결하는 방법을 연구하고 공부합니다.</p>
     <div class="pf-foot">
       <span class="pf-chip">prompt-injection</span>
       <span class="pf-chip">system-prompt-leakage</span>
@@ -277,16 +252,7 @@ order: 4
   </div>
 </div>
 
-## 블로그 소개
-
-LLM과 LLM 보안을 공부하면서 배운 것을 정리하는 공간이다.
-
-<div class="bl-topics">
-  <div class="bl-topic"><i class="fas fa-file-lines"></i>LLM 보안 논문 리뷰</div>
-  <div class="bl-topic"><i class="fas fa-brain"></i>LLM 구조와 원리</div>
-  <div class="bl-topic"><i class="fas fa-user-shield"></i>보안 동아리 활동</div>
-  <div class="bl-topic"><i class="fas fa-certificate"></i>자격증과 취업 준비</div>
-</div>
+## 블로그 활동 로그
 
 <div class="bl-stats">
   <div class="bl-stat"><div class="k">오늘 방문자</div><div class="v" id="vc-today">…</div></div>
