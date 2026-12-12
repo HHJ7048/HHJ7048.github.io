@@ -1,0 +1,49 @@
+---
+---
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* append your custom style below */
+
+/* ===== 남색 + 흰색 테마 (라이트 모드만, 다크 모드는 테마 기본값) ===== */
+@mixin navy-light {
+  /* 링크·강조 */
+  --link-color: #1f5fbf;
+  --link-underline-color: #c9d8f0;
+  --toc-highlight: #1f5fbf;
+  --btn-share-hover-color: #1f5fbf;
+  --checkbox-checked-color: #1f5fbf;
+  --heading-color: #16233f;
+  --blockquote-border-color: #c9d8f0;
+
+  /* 사이드바: 남색 배경 + 흰 글씨 */
+  --site-title-color: #ffffff;
+  --site-subtitle-color: #b7c3dc;
+  --sidebar-bg: #1b2a4a;
+  --sidebar-border-color: #1b2a4a;
+  --sidebar-muted-color: #b7c3dc;
+  --sidebar-active-color: #ffffff;
+  --sidebar-hover-bg: rgb(255 255 255 / 10%);
+  --sidebar-btn-bg: rgb(255 255 255 / 8%);
+  --sidebar-btn-color: #b7c3dc;
+  --avatar-border-color: #2f4470;
+
+  /* 페이지 번호 버튼 hover (기본값이 사이드바 색을 따라가므로 따로 지정) */
+  --btn-paginator-hover-color: #e8eefa;
+}
+
+/* Chirpy 7.6은 :root[data-bs-theme]로 모드를 표시한다. 테마와 같은 선택자를 뒤에 써서 덮어쓴다. */
+:root[data-bs-theme='light'] {
+  @include navy-light;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-bs-theme]) {
+    @include navy-light;
+  }
+}
