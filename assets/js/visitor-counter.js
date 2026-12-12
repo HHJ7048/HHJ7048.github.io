@@ -1,12 +1,9 @@
 (function () {
   // 블로그 전체 방문자 카운터. metadata-hook.html이 모든 페이지에서 불러온다.
   // 어느 페이지로 들어오든 같은 브라우저는 하루 1번만 센다 (페이지마다 따로 세지 않음).
-  // 숫자는 about 탭 터미널에만 보인다.
-  var showOnPage = !!document.getElementById('term-body');
+  // 숫자는 about 탭 블로그 소개의 방문자 칸(#vc-today, #vc-total)에만 보인다.
+  var showOnPage = !!document.getElementById('vc-today');
 
-  // about 탭 터미널의 `cat visitors.log` 줄에 오늘/전체 방문자를 채운다.
-  // 터미널은 타이핑하면서 내용을 계속 다시 그리므로, 값은 window.hhjVisitors에 두고
-  // 터미널 스크립트가 다시 그린 뒤 window.hhjApplyVisitors()를 불러 채운다.
   window.hhjVisitors = { today: '…', total: '…' };
   window.hhjApplyVisitors = function () {
     var v = window.hhjVisitors;
