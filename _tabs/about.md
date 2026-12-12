@@ -17,15 +17,6 @@ order: 4
     height: 120px;
     background: #1b2a4a;
   }
-  .pf-cover .pf-code {
-    position: absolute;
-    right: 1.2rem;
-    bottom: 0.8rem;
-    font-family: "SFMono-Regular", Consolas, Menlo, monospace;
-    font-size: 0.78rem;
-    color: rgba(255, 255, 255, 0.55);
-    letter-spacing: 0.02em;
-  }
   .pf-body { padding: 0 1.6rem 1.6rem; }
   .pf-avatar {
     position: relative;
@@ -168,7 +159,7 @@ order: 4
 </style>
 
 <div class="pf-card">
-  <div class="pf-cover"><span class="pf-code">while (true) { learn(); secure(); }</span></div>
+  <div class="pf-cover"></div>
   <div class="pf-body">
     <img class="pf-avatar" src="{{ site.avatar | relative_url }}" alt="HHJ7048 프로필 사진">
     <div class="pf-name">HHJ7048 <span>GitBlog</span></div>

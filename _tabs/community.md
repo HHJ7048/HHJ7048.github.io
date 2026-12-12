@@ -27,22 +27,12 @@ order: 3
     background: rgba(255, 255, 255, 0.12);
   }
   .gb-card .gb-t { font-size: 1.15rem; font-weight: 800; }
-  .gb-card .gb-d { margin-top: 0.2rem; font-size: 0.92rem; opacity: 0.8; line-height: 1.6; }
-  .gb-note {
-    font-size: 0.85rem;
-    opacity: 0.65;
-  }
 </style>
 
 <div class="gb-card">
   <i class="fas fa-pen-to-square"></i>
-  <div>
-    <div class="gb-t">Community</div>
-    <div class="gb-d">다녀간 흔적을 남겨 주세요. 인사, 질문, 글에 대한 의견 모두 좋습니다.</div>
-  </div>
+  <div class="gb-t">Community</div>
 </div>
-
-<p class="gb-note"><i class="fab fa-github"></i> GitHub 계정으로 로그인하면 글을 남길 수 있다. 남긴 글은 이 블로그 저장소의 GitHub Discussions에 저장된다.</p>
 
 {%- assign gc = site.comments.giscus -%}
 <div class="giscus"></div>
