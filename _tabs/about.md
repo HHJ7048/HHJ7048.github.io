@@ -24,10 +24,11 @@ order: 4
   }
   .term-bar span { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
   .term-bar .t-title { width: auto; height: auto; margin-left: 0.6rem; font-size: 0.8rem; color: #9a9a9a; }
-  .term-body { padding: 0.9rem 1.1rem 1.1rem; min-height: 19rem; white-space: pre-wrap; line-height: 1.7; }
+  .term-body { padding: 0.9rem 1.1rem 1.1rem; min-height: 23rem; white-space: pre-wrap; line-height: 1.7; }
   .term-body .p { color: #6a9955; }
   .term-body .c { color: #dcdcaa; }
   .term-body .o { color: #9cdcfe; }
+  .term-body .n { color: #b5cea8; font-weight: 700; }
   .term-cursor {
     display: inline-block;
     width: 0.55em;
@@ -56,40 +57,44 @@ order: 4
       { cmd: 'cat role.txt', out: 'Yeungnam Univ. · LLM Security Researcher' },
       { cmd: 'cat goal.txt', out: 'LLM과 LLM 보안에 대한 도메인 지식 함양을 목표' },
       { cmd: 'cat interests.txt', out: 'prompt-injection  system-prompt-leakage  guard-model' },
-      { cmd: 'ls posts/', out: '- LLM 보안과 관련된 논문 리뷰
-- LLM 구조, 원리 개념
-- 보안 동아리 활동
-- 자격증 및 취업 준비' }
+      { cmd: 'ls posts/', out: '- LLM 보안과 관련된 논문 리뷰\n- LLM 구조, 원리 개념\n- 보안 동아리 활동\n- 자격증 및 취업 준비' },
+      { cmd: 'cat visitors.log', html: 'today  <span class="n" id="vc-today">…</span>\ntotal  <span class="n" id="vc-total">…</span>' }
     ];
     var PROMPT = '$ ';
     function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
     function promptHtml(cmd) { return '<span class="p">' + PROMPT + '</span><span class="c">' + esc(cmd) + '</span>'; }
+    function outHtml(l) { return '<span class="o">' + (l.html || esc(l.out)) + '</span>'; }
+    // 방문자 수는 visitor-counter.js가 채운다. 다시 그릴 때마다 값이 지워지므로 그린 직후 다시 채운다.
+    function render(html) {
+      body.innerHTML = html;
+      if (window.hhjApplyVisitors) window.hhjApplyVisitors();
+    }
     var cursor = '<span class="term-cursor"></span>';
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      body.innerHTML = lines.map(function (l) {
-        return promptHtml(l.cmd) + '\n<span class="o">' + esc(l.out) + '</span>';
-      }).join('\n') + '\n<span class="p">' + PROMPT + '</span>' + cursor;
+      render(lines.map(function (l) {
+        return promptHtml(l.cmd) + '\n' + outHtml(l);
+      }).join('\n') + '\n<span class="p">' + PROMPT + '</span>' + cursor);
       return;
     }
     var done = '';
     var i = 0;
     function typeLine() {
       if (i >= lines.length) {
-        body.innerHTML = done + '<span class="p">' + PROMPT + '</span>' + cursor;
+        render(done + '<span class="p">' + PROMPT + '</span>' + cursor);
         return;
       }
       var l = lines[i];
       var n = 0;
       (function step() {
-        body.innerHTML = done + promptHtml(l.cmd.slice(0, n)) + cursor;
+        render(done + promptHtml(l.cmd.slice(0, n)) + cursor);
         if (n < l.cmd.length) {
           n++;
           setTimeout(step, 55 + Math.random() * 60);
         } else {
           setTimeout(function () {
-            done += promptHtml(l.cmd) + '\n<span class="o">' + esc(l.out) + '</span>\n';
+            done += promptHtml(l.cmd) + '\n' + outHtml(l) + '\n';
             i++;
-            body.innerHTML = done + cursor;
+            render(done + cursor);
             setTimeout(typeLine, 450);
           }, 300);
         }
@@ -167,53 +172,3 @@ order: 4
     <span class="stack-badge" style="--c:#c0392b"><i class="fas fa-user-shield"></i>LLM 보안</span>
   </div>
 </div>
-
-
-
-<hr>
-
-<style>
-  .visitor-counter {
-    width: 100%;
-    max-width: 600px;
-    margin: 2rem auto;
-    border-collapse: collapse;
-    table-layout: fixed;
-  }
-  .visitor-counter th,
-  .visitor-counter td {
-    width: 50%;
-    border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
-    padding: 1.1rem 0.6rem;
-    text-align: center;
-  }
-  .visitor-counter thead th {
-    font-size: clamp(0.95rem, 3.5vw, 1.2rem);
-    font-weight: 600;
-    opacity: 0.65;
-  }
-  .visitor-counter tbody td {
-    font-size: clamp(1.6rem, 8vw, 2.6rem);
-    font-weight: 700;
-    line-height: 1.3;
-  }
-</style>
-
-<table id="visitor-counter" class="visitor-counter">
-  <thead>
-    <tr>
-      <th>오늘 조회수</th>
-      <th>전체 조회수</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td id="vc-today">-</td>
-      <td id="vc-total">-</td>
-    </tr>
-  </tbody>
-</table>
-
-<script src="{{ '/assets/js/visitor-counter.js' | relative_url }}" defer></script>
-<hr>
-
