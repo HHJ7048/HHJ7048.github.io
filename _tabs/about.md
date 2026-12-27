@@ -164,7 +164,7 @@ order: 4
     <img class="pf-avatar" src="{{ site.avatar | relative_url }}" alt="HHJ7048 프로필 사진">
     <div class="pf-name">HHJ7048 <span>GitBlog</span></div>
     <div class="pf-role">LLM Security Researcher</div>
-    <p class="pf-intro">LLM을 더 안전하고 효율적으로 만들고, LLM을 이용해 보안 문제를 해결하는 방법을 연구하고 공부합니다.</p>
+    <p class="pf-intro">LLM을 더 안전하고 효율적으로 만들고, LLM을 이용해 보안 문제를 해결하는 방법을 공부한다.</p>
     <div class="pf-foot">
       <span class="pf-chip">prompt-injection</span>
       <span class="pf-chip">system-prompt-leakage</span>
