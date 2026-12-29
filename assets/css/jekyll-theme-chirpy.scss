@@ -47,3 +47,20 @@
     @include navy-light;
   }
 }
+
+/* ===== 본문 내용 묶음 박스: <div class="content-box" markdown="1"> ===== */
+.content-box {
+  margin: 1.5rem 0;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--blockquote-border-color);
+  border-radius: 0.5rem;
+  background-color: rgb(31 95 191 / 4%);
+
+  > :first-child {
+    margin-top: 0;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
